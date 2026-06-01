@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #0f0f0f;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- BARRA DE NAVEGACIÓN (Consistente) --- */
+nav {
+    width: 100%;
+    background-color: #1a1a1a;
+    padding: 15px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    width: 100%;
+    max-width: 600px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #00adb5;
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+main {
+    width: 100%;
+    max-width: 600px; /* Un ancho ideal para formularios largos */
+    padding: 0 20px 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* --- FORMULARIO DE ALTA DE PRODUCTOS --- */
+form {
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    border: 1px solid #252525;
+}
+
+label {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    margin-bottom: 6px;
+    display: block;
+    font-weight: 600;
+}
+
+/* Estilo para todos los inputs de texto y número */
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background-color: #2a2a2a;
+    color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    border-color: #00adb5; /* Resalta en cian al hacer foco */
+}
+
+/* --- TRATO ESPECIAL PARA EL CHECKBOX (Available) --- */
+/* Evita que el checkbox se estire al 100% y lo alinea elegantemente */
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    accent-color: #00adb5; /* Hace que la palomita/check sea cian */
+}
+
+/* --- BOTÓN DE ENVIAR --- */
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #00adb5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 173, 181, 0.2);
+}
+
+button:hover {
+    background-color: #008087;
+}
+/* --- FORMULARIO DE ELIMINACIÓN --- */
+#delete_product {
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    border: 1px solid #252525;
+    margin-top: 40px; /* Separación por si pones ambos formularios en la misma página */
+}
+
+/* Foco rojo para el input de eliminación */
+#delete_product input[type="number"]:focus {
+    border-color: #ff5252;
+}
+
+/* Botón destructivo (Rojo) */
+#delete_product button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background-color: #ff5252;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255, 82, 82, 0.2);
+}
+
+#delete_product button[type="submit"]:hover {
+    background-color: #e04343;
+}
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Ecomerce</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="login.html" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h1>Add product</h1>
+        <form id="add_product">
+            <label for="sku">SKU:</label>
+            <input type="number" id="sku" required>
+            <label for="name">Name:</label>
+            <input type="text" id="name" required>
+            <label for="price">price:</label>
+            <input type="number" id="price" required>
+            <label for="type">Type:</label>
+            <input type="text" id="type" required>
+            <label for="available">Available:</label>
+            <input type="checkbox" id="available">
+            <label for="stock">Stock:</label>
+            <input type="number" id="stock" required>
+            <label for="description">Description:</label>
+            <input type="text" id="description" required>
+            <label for="image">Image_url:</label>
+            <input type="text" id="img" required>
+            <label for="size">Size:</label>
+            <input type="text" id="size">
+            <label for="color">Color:</label>
+            <input type="text" id="color">
+            <button type="submit">Add product</button>
+        </form><br>
+        <h1>Deleteproduct</h1>
+        <form id="delete_product">
+            <label for="sku">SKU:</label>
+            <input type="number" id="dsku" required>
+            <button type="submit">Delete product</button>
+        </form>
+    </main>
+    <script>
+
+        async function checkAdmin() {
+    const token = localStorage.getItem("token")
+    if (!token) {
+        window.location.href = "login.html"
+        return
+    }
+    const response = await fetch("http://127.0.0.1:5000/me", {
+        headers: {
+            "Authorization": `Bearer ${token}`
+        }
+    })
+    const user = await response.json()
+    if (user.role !== "admin") {
+        alert("Unauthorized")
+        window.location.href = "index.html"
+    }
+}
+checkAdmin()
+
+
+        document.getElementById("add_product").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const sku = document.getElementById("sku").value;
+            const name = document.getElementById("name").value;
+            const price = document.getElementById("price").value;
+            const type = document.getElementById("type").value;
+            const available = document.getElementById("available").checked;
+            const stock = document.getElementById("stock").value;
+            const description = document.getElementById("description").value;
+            const image_url = document.getElementById("img").value;
+            const size = document.getElementById("size").value;
+            const color = document.getElementById("color").value;
+
+            const token = localStorage.getItem("token");
+            const response = await fetch("http://127.0.0.1:5000/products",{
+                method: "POST",
+                headers: {
+                    "Content-type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                    },
+                body: JSON.stringify({
+                    sku: parseInt(sku), 
+                    name : name,
+                    price: parseFloat(price), 
+                    type: type,
+                    available: available,
+                    stock: parseInt(stock), 
+                    description: description, 
+                    image_url: image_url, 
+                    size : size, 
+                    color: color
+                })
+                });
+                const data = await response.json();
+                console.log(data);
+                console.log(localStorage.getItem("token"))
+                if (response.ok){
+                    alert("Product added successfully")
+                }
+                else{
+                alert("Error adding product")
+                }
+
+            });
+            // fUNCTION FOR DELETEN THE ITEM 
+            document.getElementById("delete_product").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const sku = document.getElementById("dsku").value;
+            const token = localStorage.getItem("token");
+            const response = await fetch(`http://127.0.0.1:5000/products/${sku}`,{
+                method: "DELETE", 
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+                });
+
+                const data = await response.json();
+                console.log(data);
+                if (response.ok){
+                    alert("Product deleted successfully")
+                }
+                else{
+                    alert("Error deleting product")
+                }
+            });
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ecomerce</title>
+
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background-color: #0f0f0f;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        color: #ffffff;
+    }
+
+    form {
+        background-color: #1a1a1a;
+        padding: 30px;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 400px;
+        margin-bottom: 40px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    label {
+        font-size: 0.9rem;
+        color: #aaaaaa;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px 15px;
+        margin-bottom: 15px;
+        border: 1px solid #333;
+        border-radius: 8px;
+        background-color: #2a2a2a;
+        color: #ffffff;
+        font-size: 1rem;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: #6c63ff;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background-color: #6c63ff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background-color: #5a52d5;
+    }
+</style>
+</head>
+<body>
+    <h1>Login</h1>
+    <form id="login">  
+        <label>Email</label><br>
+            <input type="email" id="lemail" name="email"><br>
+        <label>Password</label><br>
+            <input type="password" id="lpassword" name="password"><br>
+        <button type="submit">Login</button>
+    </form>
+    <h1>Register</h1>
+    <form id="register">
+        <label>Name</label><br>
+            <input type="text" id="name" name="name"><br>
+        <label>Last Name</label><br>
+            <input type="text" id="lname" name="last_name"><br>
+        <label>Email</label><br>
+            <input type="email" id="remail" name="email"><br>
+        <label>Password</label><br>
+            <input type="password" id="rpassword" name="password"><br>
+        <button type="submit">Register</button>
+    </form>
+
+    <script>
+        document.getElementById("login").addEventListener("submit", async function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById("lemail").value;
+        const password = document.getElementById("lpassword").value;
+        
+
+        const response = await fetch("http://127.0.0.1:5000/login", {
+            method: "POST", 
+            headers: {
+                "Content-type": "application/json"
+            }, 
+            body: JSON.stringify({
+                email: email, 
+                password: password
+            })
+        })
+
+        const data = await response.json();
+        if (response.ok){
+            localStorage.setItem("token",data.token);
+            window.location.href = "index.html";
+        }
+        else{
+            alert("Email or password incorrect");
+        }
+
+        });
+
+        document.getElementById("register").addEventListener("submit", async (e) =>{
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const last_name = document.getElementById("lname").value;
+        const email = document.getElementById("remail").value;
+        const password = document.getElementById("rpassword").value;  
+        
+        const response = await fetch("http://127.0.0.1:5000/register", {
+            method: "POST",
+            headers: {
+                "Content-type": "application/json"
+            },
+            body:
+             JSON.stringify({
+                name: name, 
+                last_name: last_name, 
+                email: email, 
+                password: password
+            })
+        })
+        const data = await response.json();
+        if (response.ok){
+            localStorage.setItem("token", data.token);
+            window.location.href = "index.html";
+        }
+        else{
+            alert("Something went wrong, try later");
+        }
+        });
+        
+        
+
+        
+        
+
+    </script>
+</body>
+</html>

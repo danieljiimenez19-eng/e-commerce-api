@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    }
+
+    body {
+        background-color: #0f0f0f;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    /* --- BARRA DE NAVEGACIÓN (Consistente con Productos) --- */
+/* --- BARRA DE NAVEGACIÓN ACTUALIZADA --- */
+nav {
+    width: 100%;
+    background-color: #1a1a1a;
+    padding: 15px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    width: 100%;
+    max-width: 900px; /* Ampliado un poco para que quepan cómodamente los 4 enlaces */
+    justify-content: space-between; /* Distribuye los 4 elementos de forma equitativa */
+    align-items: center;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #00adb5;
+}
+
+    /* --- CONTENIDO PRINCIPAL --- */
+    main {
+        width: 100%;
+        max-width: 800px; /* Mantiene el contenido del carrito centrado y elegante */
+        padding: 0 20px 40px 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 25px;
+        color: #ffffff;
+        border-bottom: 2px solid #1a1a1a;
+        padding-bottom: 10px;
+    }
+
+    /* --- CONTENEDOR DEL CARRITO (LISTA VERTICAL) --- */
+    #cart-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+        margin-bottom: 25px;
+    }
+
+    /* --- ITEM DEL CARRITO (Diseño en fila) --- */
+    /* Cuando uses JS para meter elementos, asegúrate de que tengan la clase .cart-item */
+    .cart-item {
+        background-color: #1a1a1a;
+        padding: 15px 20px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .cart-item-info h3 {
+        font-size: 1.1rem;
+        color: #ffffff;
+        margin-bottom: 4px;
+    }
+
+    .cart-item-info p {
+        font-size: 0.9rem;
+        color: #aaaaaa;
+    }
+
+    /* Botón de eliminar (DELETE /cart/<sku>) */
+    .cart-item .delete-btn {
+        background-color: transparent;
+        color: #ff5252; /* Rojo suave para indicar eliminación */
+        border: 1px solid #ff5252;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+    }
+
+    .cart-item .delete-btn:hover {
+        background-color: #ff5252;
+        color: white;
+    }
+
+    /* --- SECCIÓN DEL TOTAL --- */
+    #cart_total {
+        font-size: 1.4rem;
+        font-weight: bold;
+        text-align: right;
+        margin-top: 10px;
+        margin-bottom: 25px;
+        color: #ffffff;
+        padding-top: 15px;
+        border-top: 1px solid #333;
+    }
+
+    /* Resaltar el número del precio total en cian cuando lo inyectes con JS */
+    #cart_total span {
+        color: #00adb5;
+    }
+
+    /* --- BOTÓN DE CHECKOUT --- */
+    #checkout-btn {
+        width: 100%;
+        padding: 15px;
+        background-color: #00adb5;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.1s ease;
+        box-shadow: 0 4px 15px rgba(0, 173, 181, 0.3);
+    }
+
+    #checkout-btn:hover {
+        background-color: #008087;
+    }
+
+    #checkout-btn:active {
+        transform: scale(0.98); /* Efecto de hundimiento al presionarlo */
+    }
+
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Ecomerce</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="login.html" onclick="logout()">Logout</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+    </nav>
+    <main>
+        <h1>Cart</h1>
+        <div id="cart_container"></div>
+        <div id="cart_total"></div>
+        <button id="checkout-btn" onclick="checkout()">Checkout</button>
+    </main>
+    <script>
+        async function loadCart(){
+            const token = localStorage.getItem("token");
+            const response = await fetch("http://127.0.0.1:5000/cart", {
+            method: "GET",
+            headers: {
+                "Content-type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+        })
+        const data = await response.json();
+        console.log(data);
+        const container = document.getElementById("cart_container");
+        data[0].items.forEach(item =>{
+            container.innerHTML +=`
+            <div class="cart_item">
+            <div class="cart-item-info">
+            <p>${item.sku}</p>
+            <p>${item.quantity}</p>
+            <button onclick="removeFromCart(${item.sku}); return false;">Remove</button>
+            </div>
+            </div>
+            `
+        })
+        };
+        async function removeFromCart(sku) {
+        const token = localStorage.getItem("token");
+        const response = await fetch(`http://127.0.0.1:5000/cart/${sku}`, {
+        method: "DELETE",
+        headers: {
+            "Authorization": `Bearer ${token}`
+        }
+    })
+        if (response.ok) {
+            alert("Product removed from cart")
+            loadCart()  // recarga el carrito
+        } else {
+            alert("Error removing product")
+        }
+}
+async function loadCart(){
+    const token = localStorage.getItem("token");
+    const response = await fetch("http://127.0.0.1:5000/cart", {
+        method: "GET",
+        headers: {
+            "Content-type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+    })
+    const data = await response.json();
+    const container = document.getElementById("cart_container");
+    container.innerHTML = ""  // ← limpia antes de recargar
+    data[0].items.forEach(item =>{
+        container.innerHTML +=`
+        <div class="cart_item">
+        <div class="cart-item-info">
+        <p>${item.sku}</p>
+        <p>${item.quantity}</p>
+        <button onclick="removeFromCart(${item.sku}); return false;">Remove</button>
+        </div>
+        </div>
+        `
+    })
+};
+
+async function checkout(){
+    const token = localStorage.getItem("token");
+    const response = await fetch("http://127.0.0.1:5000/orders", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        }
+    })
+    const data = await response.json();
+    if (response.ok){
+        alert("Order created successfully!")
+        window.location.href = "index.html"
+    } else {
+        alert("Error creating order")
+    }
+}
+async function logout(){
+            localStorage.removeItem("token");
+            window.location.href = "login.html";
+        }
+loadCart();
+
+
+    </script>
+
+
+    
+</body>
+</html>
