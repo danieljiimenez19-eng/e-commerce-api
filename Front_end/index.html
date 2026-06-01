@@ -158,6 +158,49 @@ nav a:hover {
         border-color: #00adb5;
         box-shadow: 0 0 8px rgba(0, 173, 181, 0.2);
     }
+    /* --- CONTENEDOR DE FILTROS --- */
+#filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    width: 100%;
+    max-width: 1200px;
+    flex-wrap: wrap; /* Si la pantalla es chica, los botones se acomodan abajo */
+}
+
+/* --- BOTONES DE FILTRO --- */
+#filters button {
+    width: auto; /* Evita que ocupen el 100% de la pantalla */
+    padding: 8px 16px;
+    background-color: #1a1a1a;
+    color: #aaaaaa;
+    border: 1px solid #333;
+    border-radius: 20px; /* Estilo píldora, combina con el buscador */
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-top: 0; /* Resetea el margen del CSS anterior */
+    transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el mouse por encima */
+#filters button:hover {
+    background-color: #2a2a2a;
+    color: #ffffff;
+    border-color: #00adb5;
+}
+
+/* --- CONTROL DE TAMAÑO DE IMÁGENES --- */
+/* Esta regla asegura que cualquier imagen dentro de una tarjeta de producto 
+   se adapte al contenedor y no crezca descontroladamente */
+.product-card img {
+    width: 100%;
+    height: 200px; /* Altura fija para que todas las tarjetas midan lo mismo */
+    object-fit: cover; /* Recorta la imagen elegantemente para que no se distorsione o estire */
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background-color: #2a2a2a; /* Fondo gris por si la imagen tarda en cargar */
+}
+    
 
     </style>
 </head>
@@ -173,6 +216,12 @@ nav a:hover {
     <main>
         <h1>Products</h1>
         <input type="text" id="search" placeholder="Search products...">
+        <div id="filters">
+            <button onclick="filterByCategory(`all`)">All</button>
+            <button onclick="filterByCategory(`technology`)">Technology</button>
+            <button onclick="filterByCategory(`clothing`)">Clothing</button>
+            <button onclick="filterByCategory(`shoes`)">Shoes</button>
+        </div>
         <div id="products-container"></div>
 
     </main>
@@ -233,6 +282,16 @@ nav a:hover {
             const filtered = allProducts.filter(product => product.name.toLowerCase().includes(searchText))
             displayProducts(filtered)
         })
+
+        function filterByCategory(category){
+            if (category === `all`){
+                displayProducts(allProducts)
+            }
+            else{
+                const filtered = allProducts.filter(product => product.type === category)
+                displayProducts(filtered)
+            }
+        }
         loadProducts();
 
         
