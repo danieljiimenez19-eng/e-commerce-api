@@ -1,5 +1,5 @@
 from flask import Blueprint, request
-from database import cart_collection
+from database import cart_collection ,products_collection
 from models import Cart, CartItem
 from flask_jwt_extended import jwt_required, get_jwt_identity
 
@@ -10,6 +10,9 @@ cart = Blueprint("cart", __name__)
 def get_cart():
     email = get_jwt_identity()
     cart = list(cart_collection.find({"user_email":email}, {"_id":0}))
+    for item in cart[0]["items"]:
+        product = products_collection.find_one({"sku": item["sku"]}, {"name": 1, "price": 1, "image_url": 1, "_id": 0})
+        item["product"] = product
     return cart
 
 @cart.route("/cart", methods=["POST"])
