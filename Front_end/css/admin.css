@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #0f0f0f;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- BARRA DE NAVEGACIÓN (Consistente) --- */
+nav {
+    width: 100%;
+    background-color: #1a1a1a;
+    padding: 15px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    width: 100%;
+    max-width: 600px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #00adb5;
+}
+
+/* --- CONTENIDO PRINCIPAL --- */
+main {
+    width: 100%;
+    max-width: 600px; /* Un ancho ideal para formularios largos */
+    padding: 0 20px 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* --- FORMULARIO DE ALTA DE PRODUCTOS --- */
+form {
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    border: 1px solid #252525;
+}
+
+label {
+    font-size: 0.9rem;
+    color: #aaaaaa;
+    margin-bottom: 6px;
+    display: block;
+    font-weight: 600;
+}
+
+/* Estilo para todos los inputs de texto y número */
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background-color: #2a2a2a;
+    color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    border-color: #00adb5; /* Resalta en cian al hacer foco */
+}
+
+/* --- TRATO ESPECIAL PARA EL CHECKBOX (Available) --- */
+/* Evita que el checkbox se estire al 100% y lo alinea elegantemente */
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    accent-color: #00adb5; /* Hace que la palomita/check sea cian */
+}
+
+/* --- BOTÓN DE ENVIAR --- */
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #00adb5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 173, 181, 0.2);
+}
+
+button:hover {
+    background-color: #008087;
+}
+/* --- FORMULARIO DE ELIMINACIÓN --- */
+#delete_product {
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    border: 1px solid #252525;
+    margin-top: 40px; /* Separación por si pones ambos formularios en la misma página */
+}
+
+/* Foco rojo para el input de eliminación */
+#delete_product input[type="number"]:focus {
+    border-color: #ff5252;
+}
+
+/* Botón destructivo (Rojo) */
+#delete_product button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background-color: #ff5252;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255, 82, 82, 0.2);
+}
+
+#delete_product button[type="submit"]:hover {
+    background-color: #e04343;
+}
